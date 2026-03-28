@@ -1,0 +1,22 @@
+backend:
+  name: github
+  repo: your-username/fundaclass-portal
+  branch: main
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "resources"
+    label: "Educational Resources"
+    folder: "content/resources"
+    create: true
+    slug: "{{class}}-{{subject}}-{{title}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Class", name: "class", widget: "select", options: ["9", "10", "11", "12"] }
+      - { label: "Subject", name: "subject", widget: "select", options: ["science", "maths", "physics", "chemistry", "biology"] }
+      - { label: "Resource Type", name: "resource_type", widget: "select", options: ["notes", "test-paper", "answer-key"] }
+      - { label: "Cloudinary PDF URL", name: "file_url", widget: "string", hint: "Paste the URL from Cloudinary here" }
+      - { label: "File Size", name: "file_size", widget: "string", placeholder: "e.g. 2.5 MB" }
+      - { label: "Last Updated", name: "last_updated", widget: "datetime" }
